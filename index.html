@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="yi" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>שומרים – שבת זמנים וידעא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, friendly order form for a weekly job
+   IDEA: the Shomrim card itself – navy ground, gold headings, white form cards
+   PICTURE: the form is the picture; status page shows a chat thread
+   COLOUR and TYPE: navy #1b3c8c, gold #f7b545, white cards; Heebo
+   LAYOUT: one calm column, max 640px */
+:root{--navy:#1b3c8c;--navy2:#132c6a;--gold:#f7b545;--ink:#14213d;--mut:#5b6785;--line:#d9e0ee;--card:#fff;--bg:#eef2f9;--err:#c0392b;--ok:#1e8e5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,Arial,sans-serif}
+header{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:28px 18px 64px;text-align:center}
+header h1{margin:0;font-size:30px;line-height:1.1;font-weight:800}
+header p{margin:8px 0 0;color:var(--gold);font-weight:500}
+main{max-width:640px;margin:-44px auto 40px;padding:0 14px}
+.card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(20,33,61,.08)}
+.card h2{margin:0 0 12px;font-size:19px;color:var(--navy)}
+label{display:block;font-weight:500;margin:10px 0 4px}
+.hint{color:var(--mut);font-size:13px;font-weight:400}
+input[type=text],input[type=date],input[type=tel],textarea,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:3px solid rgba(247,181,69,.6);outline-offset:1px;border-color:var(--navy)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label,.checks label{margin:0;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px;font-weight:500}
+.seg input,.checks input{width:20px;height:20px;accent-color:var(--navy)}
+.checks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.seg label:has(input:checked),.checks label:has(input:checked){border-color:var(--navy);background:#eef3ff}
+.sub{border-inline-start:3px solid var(--gold);padding-inline-start:12px;margin-top:10px}
+.hide{display:none!important}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:12px 18px;cursor:pointer}
+.primary{width:100%;background:var(--gold);color:var(--navy2);font-size:18px}
+.primary:disabled{opacity:.6;cursor:wait}
+.link{background:none;color:var(--navy);padding:6px 0;min-height:auto;text-decoration:underline}
+.err{color:var(--err);font-weight:500;margin-top:10px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--navy);transition:width .2s}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.st-new,.st-revising{background:#fff4dc;color:#8a5a00}.st-rendering{background:#e7eeff;color:var(--navy)}.st-done{background:#e2f6ec;color:var(--ok)}.st-error{background:#fde8e6;color:var(--err)}
+.sum{margin:10px 0 0;padding:0;list-style:none;color:var(--mut);font-size:15px}
+.thread{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px;max-height:50vh;overflow-y:auto}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.customer{align-self:flex-start;background:var(--navy);color:#fff;border-end-start-radius:4px}
+.msg.studio{align-self:flex-end;background:#f1f3f8;border-end-end-radius:4px}
+.msg small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+.empty{color:var(--mut);font-size:14px}
+.folder{display:block;text-align:center;background:var(--navy);color:#fff;text-decoration:none;border-radius:12px;padding:13px;font-weight:700;margin-top:12px}
+.save{background:#fff8e6;border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:420px){.row,.checks{grid-template-columns:minmax(0,1fr)}header h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>שומרים בארא פארק</h1>
+  <p>שבת זמנים וידעא – באשטעלונג</p>
+</header>
+<main>
+
+<div id="bad" class="card hide"><h2>דער לינק איז נישט גילטיג</h2><p>ביטע פרעגט נאך א ריכטיגן לינק.</p></div>
+
+<!-- ============ ORDER FORM ============ -->
+<form id="order" class="hide" novalidate>
+  <div class="card">
+    <h2>שבת</h2>
+    <div class="seg" role="radiogroup" aria-label="שבת אדער יום טוב">
+      <label><input type="radio" name="kind" value="shabbos" checked> שבת</label>
+      <label><input type="radio" name="kind" value="yt"> יום טוב</label>
+    </div>
+    <div class="row">
+      <div><label for="date">דאטום</label><input type="date" id="date" required></div>
+      <div><label for="parsha">פרשה</label><input type="text" id="parsha" placeholder="וישלח" required></div>
+    </div>
+    <label for="special">ספעציעלער שבת <span class="hint">(אויב סיי)</span></label>
+    <input type="text" id="special" placeholder="שבת מברכים">
+    <div class="row">
+      <div><label for="candle">הדלקת נרות</label><input type="text" id="candle" inputmode="decimal" placeholder="4:15" required></div>
+      <div><label for="endt" id="endtLabel">מוצאי שבת</label><input type="text" id="endt" inputmode="decimal" placeholder="5:42" required></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>וואס זאל זיין אין וידעא?</h2>
+    <p class="hint" style="margin-top:0">צייכנט אן וואס עס פעלט; אויב גארנישט – בלויז זמנים.</p>
+    <div class="checks">
+      <label><input type="checkbox" id="wName"> נאמען פון נדבן</label>
+      <label><input type="checkbox" id="wDed"> לעילוי נשמת</label>
+      <label><input type="checkbox" id="wLogo"> לאגא</label>
+      <label><input type="checkbox" id="wAd"> רעקלאמע</label>
+    </div>
+  </div>
+
+  <div class="card hide" id="cName">
+    <h2>נאמען פון נדבן</h2>
+    <label for="nTitle">טיטל</label><input type="text" id="nTitle" value="הרה”ח ר’">
+    <label for="nName">נאמען <span class="hint">(ענטער = נייע שורה)</span></label><textarea id="nName" rows="2" placeholder="חיים ברוך&#10;בלומענבערג"></textarea>
+    <label for="nSuffix">נאכן נאמען</label><input type="text" id="nSuffix" value="הי”ו">
+    <label class="seg" style="margin-top:12px"><span style="display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px"><input type="checkbox" id="nSim"> לרגל א שמחה</span></label>
+    <div class="sub hide" id="simBox">
+      <label for="s1">שורה 1</label><input type="text" id="s1" value="לרגל שמחת">
+      <label for="s2">גרויסע שורה</label><input type="text" id="s2" placeholder="הולדת בנו">
+      <label for="s3">שורה 3</label><input type="text" id="s3" value="למזל טוב">
+      <label for="wish">ברכה <span class="hint">(אויב סיי)</span></label><input type="text" id="wish" placeholder="• יה&quot;ר שירווה רב נחת •">
+    </div>
+  </div>
+
+  <div class="card hide" id="cDed">
+    <h2>לעילוי נשמת</h2>
+    <label for="dTitle">טיטל</label><input type="text" id="dTitle" value="לע”נ">
+    <label for="dName">נאמען</label><textarea id="dName" rows="3" placeholder="ר’ אברהם&#10;מרדכי בן ר’&#10;שמואל אליהו"></textarea>
+    <label for="dSuffix">נאכן נאמען</label><input type="text" id="dSuffix" value="תנצב”ה">
+  </div>
+
+  <div class="card hide" id="cLogo">
+    <h2>לאגא</h2>
+    <input type="file" id="logo" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
+    <p class="hint">בעסטע: PNG מיט א דורכזיכטיגן הינטערגרונט. דער לאגא ווערט ווייס.</p>
+  </div>
+
+  <div class="card hide" id="cAd">
+    <h2>רעקלאמע</h2>
+    <input type="file" id="ad1" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf">
+    <button type="button" class="link" id="add2">+ נאך א רעקלאמע</button>
+    <div class="hide" id="ad2box"><input type="file" id="ad2" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"></div>
+  </div>
+
+  <div class="card">
+    <h2>ניגון</h2>
+    <select id="song"><option value="">טוען…</option></select>
+  </div>
+
+  <div class="card">
+    <h2>ווער שיקט?</h2>
+    <label for="contact">נאמען / טעלעפאן</label><input type="text" id="contact" autocomplete="name">
+    <div class="err hide" id="formErr" role="alert"></div>
+    <button class="primary" type="submit" id="send" style="margin-top:14px">שיקן</button>
+    <div class="bar hide" id="bar"><i></i></div>
+  </div>
+</form>
+
+<!-- ============ STATUS + CHAT ============ -->
+<section id="status" class="hide">
+  <div class="card">
+    <h2>אייער באשטעלונג</h2>
+    <span class="chip" id="chip"></span>
+    <ul class="sum" id="sum"></ul>
+    <a class="folder hide" id="folder" target="_blank" rel="noopener">עפנט דעם וידעא פאלדער</a>
+    <div class="save">היט אפ דעם לינק צו קענען צוריקקומען: <span id="selfLink"></span></div>
+  </div>
+  <div class="card">
+    <h2>ענדערונגען / שמועס</h2>
+    <div class="thread" id="thread"></div>
+    <label for="chatText" class="hint">שרייבט וואס צו טוישן, למשל: „דער נאמען איז פאלש געשריבן, עס דארף זיין…“</label>
+    <textarea id="chatText" rows="3"></textarea>
+    <div class="err hide" id="chatErr" role="alert"></div>
+    <button class="primary" id="chatSend" style="margin-top:10px">שיקן</button>
+    <button class="link" id="newOrder" style="margin-top:10px">+ נייע באשטעלונג</button>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const API = "https://rakrsfgabxpyziputqbh.supabase.co/functions/v1/api";
+const q = new URLSearchParams(location.search);
+const K = q.get("k") || "", R = q.get("r") || "";
+const $ = (id) => document.getElementById(id);
+const show = (el, on) => el.classList.toggle("hide", !on);
+const STATUS = { new: "באקומען – ווארט אין ליין", rendering: "ווערט געמאכט…", done: "גרייט", error: "א פראבלעם – מיר קוקן", revising: "ווערט געטוישט…" };
+
+// ---------- order form ----------
+function nextFriday(){ const d = new Date(); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7)); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function wire(){
+  $("date").value = nextFriday();
+  const tog = () => { show($("cName"), $("wName").checked); show($("cDed"), $("wDed").checked); show($("cLogo"), $("wLogo").checked); show($("cAd"), $("wAd").checked); show($("simBox"), $("nSim").checked); };
+  for (const id of ["wName","wDed","wLogo","wAd","nSim"]) $(id).addEventListener("change", tog);
+  for (const r of document.querySelectorAll("input[name=kind]")) r.addEventListener("change", () => { $("endtLabel").textContent = r.value === "yt" && r.checked ? "מוצאי יום טוב" : "מוצאי שבת"; });
+  $("add2").addEventListener("click", () => { show($("ad2box"), true); show($("add2"), false); });
+  fetch(API + "?action=songs").then(r => r.json()).then(d => {
+    const s = $("song"); s.innerHTML = "";
+    const opt = (v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; s.appendChild(o); };
+    opt("", "– לאזט אונז אויסקלייבן –");
+    for (const n of d.songs || []) opt(n, n.replace(/\.mp3$/i, "").replace(/_[A-Za-z0-9-]{11}(_\d+)*$/, "").replace(/_/g, " "));
+  }).catch(() => { $("song").innerHTML = "<option value=''>– לאזט אונז אויסקלייבן –</option>"; });
+  $("order").addEventListener("submit", submit);
+}
+function err(msg){ const e = $("formErr"); e.textContent = msg; show(e, !!msg); }
+function submit(ev){
+  ev.preventDefault(); err("");
+  const v = (id) => $(id).value.trim();
+  if (!v("parsha") || !v("candle") || !v("endt")) return err("ביטע פילט אויס פרשה און די צייטן.");
+  const t = /^\d{1,2}:\d{2}$/; if (!t.test(v("candle")) || !t.test(v("endt"))) return err("צייטן ווי 4:15.");
+  const yt = document.querySelector("input[name=kind]:checked").value === "yt";
+  const job = { date: v("date"), parsha: v("parsha"), special_shabbos: v("special"), candle_lighting: v("candle"), end_time: v("endt"), end_label: yt ? "מוצאי יו\"ט" : "מוצאי שב\"ק", song: $("song").value };
+  if ($("wName").checked) {
+    if (!v("nName")) return err("ביטע שרייבט דעם נאמען.");
+    job.sponsor = { title: v("nTitle"), name: v("nName"), suffix: v("nSuffix") };
+    if ($("nSim").checked) { job.sponsor.simcha = { line1: v("s1"), big_line: v("s2"), line2: v("s3") }; if (v("wish")) job.sponsor.wish = v("wish"); }
+  }
+  if ($("wDed").checked) { if (!v("dName")) return err("ביטע שרייבט דעם נאמען פון לעילוי נשמת."); job.dedication = { title: v("dTitle"), name: v("dName"), suffix: v("dSuffix") }; }
+  const fd = new FormData();
+  fd.append("k", K); fd.append("job", JSON.stringify(job)); fd.append("contact", v("contact"));
+  if ($("wLogo").checked) { const f = $("logo").files[0]; if (!f) return err("ביטע קלייבט אויס דעם לאגא."); fd.append("logo", f); }
+  if ($("wAd").checked) { const f = $("ad1").files[0]; if (!f) return err("ביטע קלייבט אויס די רעקלאמע."); fd.append("ad1", f); const f2 = $("ad2").files[0]; if (f2) fd.append("ad2", f2); }
+  for (const [, f] of fd) if (f instanceof File && f.size > 25 * 1024 * 1024) return err("א טעקע איז צו גרויס (מאקסימום 25 MB).");
+  const x = new XMLHttpRequest(); x.open("POST", API);
+  $("send").disabled = true; show($("bar"), true);
+  x.upload.onprogress = (e) => { if (e.lengthComputable) $("bar").firstElementChild.style.width = Math.round(e.loaded / e.total * 100) + "%"; };
+  x.onload = () => {
+    let d = {}; try { d = JSON.parse(x.responseText); } catch {}
+    if (x.status === 200 && d.token) { location.href = "?k=" + encodeURIComponent(K) + "&r=" + d.token; return; }
+    $("send").disabled = false; show($("bar"), false); err("עס איז נישט אדורך: " + (d.error || x.status));
+  };
+  x.onerror = () => { $("send").disabled = false; show($("bar"), false); err("קיין אינטערנעט? פרובירט נאכאמאל."); };
+  x.send(fd);
+}
+
+// ---------- status + chat ----------
+let lastCount = -1;
+function fmt(ts){ const d = new Date(ts); return d.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" }); }
+function li(t){ const l = document.createElement("li"); l.textContent = t; return l; }
+async function load(){
+  let d; try { d = await (await fetch(API + "?action=status&token=" + encodeURIComponent(R))).json(); } catch { return; }
+  if (!d.request) { show($("status"), false); show($("bad"), true); return; }
+  const r = d.request, j = r.job || {};
+  const chip = $("chip"); chip.className = "chip st-" + r.status; chip.textContent = STATUS[r.status] || r.status;
+  const sum = $("sum"); sum.innerHTML = "";
+  sum.appendChild(li("פרשת " + (j.parsha || "") + " · " + (j.candle_lighting || "") + " / " + (j.end_time || "")));
+  if (j.sponsor) sum.appendChild(li("נדבן: " + j.sponsor.name.replace(/\n/g, " ")));
+  if (j.dedication) sum.appendChild(li("לע״נ: " + j.dedication.name.replace(/\n/g, " ")));
+  if (r.video_name) sum.appendChild(li("וידעא: " + r.video_name + (r.version > 1 ? " (נוסח " + r.version + ")" : "")));
+  const f = $("folder"); if (d.share_link && r.video_name) { f.href = d.share_link; show(f, true); } else show(f, false);
+  if (d.messages.length !== lastCount) {
+    lastCount = d.messages.length;
+    const th = $("thread"); th.innerHTML = "";
+    if (!d.messages.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "נאך קיין מעסעדזשעס."; th.appendChild(p); }
+    for (const m of d.messages) {
+      const b = document.createElement("div"); b.className = "msg " + m.sender; b.textContent = m.body;
+      const s = document.createElement("small"); s.textContent = (m.sender === "studio" ? "סטודיא · " : "") + fmt(m.created_at); b.appendChild(s); th.appendChild(b);
+    }
+    th.scrollTop = th.scrollHeight;
+  }
+}
+async function sendChat(){
+  const text = $("chatText").value.trim(); if (!text) return;
+  $("chatSend").disabled = true; show($("chatErr"), false);
+  try {
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "chat", token: R, text }) });
+    if (!res.ok) throw 0;
+    $("chatText").value = ""; await load();
+  } catch { $("chatErr").textContent = "עס איז נישט אדורך, פרובירט נאכאמאל."; show($("chatErr"), true); }
+  $("chatSend").disabled = false;
+}
+
+// ---------- start ----------
+if (R) {
+  show($("status"), true);
+  $("selfLink").textContent = location.href;
+  $("chatSend").addEventListener("click", sendChat);
+  $("newOrder").addEventListener("click", () => { location.href = "?k=" + encodeURIComponent(K); });
+  load(); setInterval(load, 15000);
+} else {
+  fetch(API + "?action=check&k=" + encodeURIComponent(K)).then(r => r.json()).then(d => {
+    if (d.ok) { show($("order"), true); wire(); } else show($("bad"), true);
+  }).catch(() => show($("bad"), true));
+}
+}
+</script>
+</body>
+</html>
