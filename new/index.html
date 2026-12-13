@@ -115,14 +115,14 @@ input[type=range]{width:100%;height:34px;accent-color:var(--navy)}
 .rbar-top b{font-size:15px;font-weight:600;color:var(--ink)}
 .rbar-pct{font-size:15px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}.rbar-pct i{font-style:normal}
 .rbar-track{height:8px;border-radius:99px;background:#d9e0f2;overflow:hidden}
-.rbar-fill{position:relative;height:100%;border-radius:99px;background:var(--navy);overflow:hidden}
+.rbar-fill{position:relative;height:100%;width:72px;border-radius:99px;background:var(--navy);overflow:hidden}
 .rbar-fill::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:rbar-sweep 1.8s ease-in-out infinite}
 .rbar-road{position:relative;padding-top:34px}
-.rbar-car{position:absolute;bottom:3px;width:76px;height:auto;transition:left .25s linear;animation:rbar-bob .5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(15,42,107,.25))}
+.rbar-car{position:absolute;left:0;bottom:3px;width:76px;will-change:transform}.rbar-car img{display:block;width:100%;height:auto;animation:rbar-bob .5s ease-in-out infinite alternate;filter:drop-shadow(0 2px 2px rgba(15,42,107,.25))}
 @keyframes rbar-bob{to{transform:translateY(-1px)}}
 .rbar small{display:block;margin-top:8px;font-size:13px;color:var(--mut)}
 @keyframes rbar-sweep{to{left:100%}}
-@media (prefers-reduced-motion:reduce){.rbar-fill::after,.rbar-car{animation:none}}
+@media (prefers-reduced-motion:reduce){.rbar-fill::after,.rbar-car img{animation:none}}
 
 .final{width:100%;max-height:70vh;border-radius:14px;background:#000}
 .links{display:flex;justify-content:space-around}
@@ -158,6 +158,6 @@ input[type=range]{width:100%;height:34px;accent-color:var(--navy)}
     .catch(function () { location.replace("https://shlomykrausz1.github.io/shomrim-form/new/" + location.search + location.hash); });
 })();
 </script>
-<script src="app.js?v=mxk43i6l"></script>
+<script src="app.js?v=mxl759sl"></script>
 </body>
 </html>
